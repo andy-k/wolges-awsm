@@ -7,6 +7,7 @@ import init, {
   play_score,
   version,
 } from "../pkg-web/wolges_wasm.js";
+import { ANALYZE_FILL, ENDGAME_FILL, filled } from "./fill.ts";
 import { makeLexicons, parseIdleMs, type RequestFields } from "./lexicons.ts";
 
 await init();
@@ -43,9 +44,20 @@ const jsonResponseHeaders = { headers: { "Content-Type": "application/json" } };
 // "ms", how long (in ms) its one step may solve for. The answer is that step's;
 // the endgame is freed whatever happens.
 const endgame = (body: string, req: RequestFields | undefined): string => {
-  const handle = endgame_new(body);
+  const handle = endgame_new(filled(body, req, ENDGAME_FILL));
   try {
-    return endgame_step(handle, JSON.stringify({ ms: req?.ms }));
+    return endgame_step(
+      handle,
+      JSON.stringify({
+        ms: req?.ms ?? null,
+        priority: null,
+        first_moves_ms: null,
+        draws_of: null,
+        draws_range: null,
+        candidates_range: null,
+        brief: false,
+      }),
+    );
   } finally {
     endgame_free(handle);
   }
@@ -57,7 +69,7 @@ const postCalls: Record<
   string,
   (body: string, req: RequestFields | undefined) => string
 > = {
-  "/analyze": analyze,
+  "/analyze": (body, req) => analyze(filled(body, req, ANALYZE_FILL)),
   "/endgame": endgame,
   "/hooks": hooks,
   "/play-score": play_score,

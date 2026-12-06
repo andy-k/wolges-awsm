@@ -1,6 +1,7 @@
 // Needs the lexicons under data/, so it runs where they are:
 //   deno test --allow-read=data,pkg-web,. src/lexicons_test.ts
 import init, { analyze } from "../pkg-web/wolges_wasm.js";
+import { ANALYZE_FILL, filled } from "./fill.ts";
 import { makeLexicons, MAX_TIMEOUT_MS, parseIdleMs } from "./lexicons.ts";
 
 await init();
@@ -9,7 +10,8 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const check = (ok: boolean, what: string) => {
   if (!ok) throw new Error(what);
 };
-const body = await Deno.readTextFile("sample-analyze.json");
+const sent = await Deno.readTextFile("sample-analyze.json");
+const body = filled(sent, JSON.parse(sent), ANALYZE_FILL);
 const IDLE_MS = 20;
 const PAST_IDLE_MS = 200;
 
