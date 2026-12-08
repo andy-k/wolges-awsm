@@ -689,6 +689,51 @@ export function sim_pause_ids(sim, ids) {
  * @param {string} plays_str
  * @returns {string}
  */
+export function sim_pin(sim, plays_str) {
+    let deferred4_0;
+    let deferred4_1;
+    try {
+        const val2 = +sim;
+        const ptr0 = passStringToWasm0(plays_str, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.sim_pin(val2, ptr0, len0);
+        var ptr3 = ret[0];
+        var len3 = ret[1];
+        if (ret[3]) {
+            ptr3 = 0; len3 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred4_0 = ptr3;
+        deferred4_1 = len3;
+        return getStringFromWasm0(ptr3, len3);
+    } finally {
+        wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
+    }
+}
+
+/**
+ * @param {number} sim
+ * @param {Uint32Array | number[]} ids
+ * @returns {Uint8Array}
+ */
+export function sim_pin_ids(sim, ids) {
+    const val2 = +sim;
+    const ptr0 = passArray32ToWasm0(ids, wasm.__wbindgen_malloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.sim_pin_ids(val2, ptr0, len0);
+    if (ret[3]) {
+        throw takeFromExternrefTable0(ret[2]);
+    }
+    var v3 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+    return v3;
+}
+
+/**
+ * @param {number} sim
+ * @param {string} plays_str
+ * @returns {string}
+ */
 export function sim_remove(sim, plays_str) {
     let deferred4_0;
     let deferred4_1;
@@ -829,6 +874,51 @@ export function sim_step(sim, req_str) {
 }
 
 /**
+ * @param {number} sim
+ * @param {string} plays_str
+ * @returns {string}
+ */
+export function sim_unpin(sim, plays_str) {
+    let deferred4_0;
+    let deferred4_1;
+    try {
+        const val2 = +sim;
+        const ptr0 = passStringToWasm0(plays_str, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.sim_unpin(val2, ptr0, len0);
+        var ptr3 = ret[0];
+        var len3 = ret[1];
+        if (ret[3]) {
+            ptr3 = 0; len3 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred4_0 = ptr3;
+        deferred4_1 = len3;
+        return getStringFromWasm0(ptr3, len3);
+    } finally {
+        wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
+    }
+}
+
+/**
+ * @param {number} sim
+ * @param {Uint32Array | number[]} ids
+ * @returns {Uint8Array}
+ */
+export function sim_unpin_ids(sim, ids) {
+    const val2 = +sim;
+    const ptr0 = passArray32ToWasm0(ids, wasm.__wbindgen_malloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.sim_unpin_ids(val2, ptr0, len0);
+    if (ret[3]) {
+        throw takeFromExternrefTable0(ret[2]);
+    }
+    var v3 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+    wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+    return v3;
+}
+
+/**
  * @param {number} iterations
  * @param {number} alpha
  * @returns {number}
@@ -952,7 +1042,7 @@ function __wbg_get_imports() {
                 wasm.__wbindgen_free(deferred0_0, deferred0_1, 1);
             }
         },
-        __wbg_getRandomValues_8b6f1f663e6f188d: function() { return handleError(function (arg0, arg1) {
+        __wbg_getRandomValues_2dd18d196cda08aa: function() { return handleError(function (arg0, arg1) {
             globalThis.crypto.getRandomValues(getArrayU8FromWasm0(arg0, arg1));
         }, arguments); },
         __wbg_instanceof_Uint8Array_d7aeb0dcb3108fea: function(arg0) {

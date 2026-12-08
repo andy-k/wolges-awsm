@@ -79,6 +79,10 @@ export function sim_pause(sim: number, plays_str: string): string;
 
 export function sim_pause_ids(sim: number, ids: Uint32Array | number[]): Uint8Array;
 
+export function sim_pin(sim: number, plays_str: string): string;
+
+export function sim_pin_ids(sim: number, ids: Uint32Array | number[]): Uint8Array;
+
 export function sim_remove(sim: number, plays_str: string): string;
 
 export function sim_remove_ids(sim: number, ids: Uint32Array | number[]): Uint8Array;
@@ -90,6 +94,10 @@ export function sim_resume_ids(sim: number, ids: Uint32Array | number[]): Uint8A
 export function sim_set(sim: number, req_str: string): string;
 
 export function sim_step(sim: number, req_str: string): string;
+
+export function sim_unpin(sim: number, plays_str: string): string;
+
+export function sim_unpin_ids(sim: number, ids: Uint32Array | number[]): Uint8Array;
 
 export function stitched_z(iterations: number, alpha: number): number;
 
@@ -146,12 +154,16 @@ export interface InitOutput {
     readonly sim_new: (a: number, b: number) => [number, number, number];
     readonly sim_pause: (a: number, b: number, c: number) => [number, number, number, number];
     readonly sim_pause_ids: (a: number, b: number, c: number) => [number, number, number, number];
+    readonly sim_pin: (a: number, b: number, c: number) => [number, number, number, number];
+    readonly sim_pin_ids: (a: number, b: number, c: number) => [number, number, number, number];
     readonly sim_remove: (a: number, b: number, c: number) => [number, number, number, number];
     readonly sim_remove_ids: (a: number, b: number, c: number) => [number, number, number, number];
     readonly sim_resume: (a: number, b: number, c: number) => [number, number, number, number];
     readonly sim_resume_ids: (a: number, b: number, c: number) => [number, number, number, number];
     readonly sim_set: (a: number, b: number, c: number) => [number, number, number, number];
     readonly sim_step: (a: number, b: number, c: number) => [number, number, number, number];
+    readonly sim_unpin: (a: number, b: number, c: number) => [number, number, number, number];
+    readonly sim_unpin_ids: (a: number, b: number, c: number) => [number, number, number, number];
     readonly stitched_z: (a: number, b: number) => [number, number, number];
     readonly threats: (a: number, b: number) => [number, number, number, number];
     readonly threats_free: (a: number) => [number, number];
