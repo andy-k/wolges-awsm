@@ -7,11 +7,19 @@ export function build_kbwg(req_str: string): Uint8Array;
 
 export function do_this_on_startup(): void;
 
+export function draw_value_of(req_str: string): string;
+
+export function draw_value_prepare(req_str: string): string;
+
 export function endgame_add(handle: number, plays_str: string): string;
 
 export function endgame_add_ids(handle: number, ids: Uint32Array | number[]): Uint8Array;
 
+export function endgame_bag_orders(handle: number, req_str: string): string;
+
 export function endgame_free(handle: number): void;
+
+export function endgame_line(handle: number, req_str: string): string;
 
 export function endgame_new(req_str: string): number;
 
@@ -71,6 +79,8 @@ export function sim_add(sim: number, plays_str: string): string;
 
 export function sim_add_ids(sim: number, ids: Uint32Array | number[]): Uint8Array;
 
+export function sim_compare(sim: number, other: number, req_str: string): string;
+
 export function sim_free(sim: number): void;
 
 export function sim_new(req_str: string): number;
@@ -118,9 +128,13 @@ export interface InitOutput {
     readonly analyze: (a: number, b: number) => [number, number, number, number];
     readonly build_kbwg: (a: number, b: number) => [number, number, number, number];
     readonly do_this_on_startup: () => void;
+    readonly draw_value_of: (a: number, b: number) => [number, number, number, number];
+    readonly draw_value_prepare: (a: number, b: number) => [number, number, number, number];
     readonly endgame_add: (a: number, b: number, c: number) => [number, number, number, number];
     readonly endgame_add_ids: (a: number, b: number, c: number) => [number, number, number, number];
+    readonly endgame_bag_orders: (a: number, b: number, c: number) => [number, number, number, number];
     readonly endgame_free: (a: number) => [number, number];
+    readonly endgame_line: (a: number, b: number, c: number) => [number, number, number, number];
     readonly endgame_new: (a: number, b: number) => [number, number, number];
     readonly endgame_pause: (a: number, b: number, c: number) => [number, number, number, number];
     readonly endgame_pause_ids: (a: number, b: number, c: number) => [number, number, number, number];
@@ -150,6 +164,7 @@ export interface InitOutput {
     readonly shortlist_plays: (a: number) => [number, number, number, number];
     readonly sim_add: (a: number, b: number, c: number) => [number, number, number, number];
     readonly sim_add_ids: (a: number, b: number, c: number) => [number, number, number, number];
+    readonly sim_compare: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly sim_free: (a: number) => [number, number];
     readonly sim_new: (a: number, b: number) => [number, number, number];
     readonly sim_pause: (a: number, b: number, c: number) => [number, number, number, number];
