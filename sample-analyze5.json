@@ -21,5 +21,6 @@
   "lexicon": "NWL23",
   "leave": "NWL23",
   "rules": "CrosswordGame",
+  "pass_as_candidate": false,
   "count": 15
 }

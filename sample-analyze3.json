@@ -22,5 +22,6 @@
   "lexicon": "CSW21",
   "leave": "CSW21",
   "rules": "CrosswordGame",
+  "pass_as_candidate": false,
   "count": 150000
 }

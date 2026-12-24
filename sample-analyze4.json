@@ -20,5 +20,6 @@
   "lexicon": "CSW21.WordSmog",
   "leave": "CSW21",
   "rules": "WordSmog",
+  "pass_as_candidate": false,
   "count": 15
 }

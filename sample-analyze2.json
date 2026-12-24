@@ -20,5 +20,6 @@
   "lexicon": "NSF22.WordSmog",
   "leave": "NSF22",
   "rules": "WordSmog/norwegian",
+  "pass_as_candidate": false,
   "count": 15
 }

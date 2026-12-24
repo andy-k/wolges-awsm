@@ -54,6 +54,7 @@ const endgame = (body: string, req: RequestFields | undefined): string => {
         first_moves_ms: null,
         draws_of: null,
         draws_range: null,
+        drawn_range: null,
         candidates_range: null,
         brief: false,
       }),
