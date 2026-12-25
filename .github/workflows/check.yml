@@ -92,7 +92,7 @@ jobs:
     - uses: denoland/setup-deno@v2
       with:
         # the deno the Dockerfile runs the service on
-        deno-version: v2.9.9
+        deno-version: v2.9.10
     - name: Deno version
       run: deno --version
     - name: Format

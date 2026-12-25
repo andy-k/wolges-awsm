@@ -1,4 +1,4 @@
-from denoland/deno:2.9.9
+from denoland/deno:2.9.10
 workdir /app
 copy src src
 copy pkg-web pkg-web
