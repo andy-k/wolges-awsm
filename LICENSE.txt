@@ -1,4 +1,4 @@
-Wolges-awsm
+MIT License
 
 Copyright (C) 2020-2026 Andy Kurnia.
 
